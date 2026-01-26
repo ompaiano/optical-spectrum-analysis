@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools >= 75.1.0"] # I am requiring a recent version due to this kind of bug: https://github.com/pypa/setuptools/issues/3781
+build-backend = "setuptools.build_meta" # If not defined, then legacy behavior can happen.
+
+[project]
+name = "optical-spectrum-analysis"
+dynamic = ["version"]
+description = "Optical spectrum analysis tools for laser sweep frequency calibration, optical resonance fitting, etc."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE.txt" }
+keywords = ["osa", "optics", "spectrum", "analysis", "photonics"]
+authors = [
+	{ name = "Caique C. Rodrigues" },
+	{ name = "Otávio M. Paiano", email = "carpel.soled_6l@icloud.com" }
+]
+maintainers = [
+	{ name = "Otávio M. Paiano", email = "carpel.soled_6l@icloud.com" }
+]
+dependencies = [
+	"numpy",
+	"scipy"
+]
+
+[tool.setuptools.dynamic]
+version = {file = "VERSION.txt"}
+
+[project.urls]
+"Source" = "https://github.com/ompaiano/optical-spectrum-analysis.git"
